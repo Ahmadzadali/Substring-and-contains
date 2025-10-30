@@ -11,17 +11,16 @@ namespace Taskk
 
         public bool CustomContains(string text1, string target)
         {
-            for (int i = 0; i < text1.Length; i++)
+            for (int i = 0; i < text1.Length-target.Length; i++)
             {
+                int j;
                 for (int j = 0; j < target.Length; j++)
                 {
-                    if (text1[i] == target[j])
-                    {
-                        return true;
-                    }
+                    if (text1[i+j] != target[j])
+                        break;
                 }
-
-
+                if(j==target.Length)
+                    return true;
             }
             return false;
         }
